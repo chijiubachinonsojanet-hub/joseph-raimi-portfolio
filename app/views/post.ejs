@@ -1,0 +1,39 @@
+<% const b = c.blogPage; const ec = b.endCta || {}; const es = b.endShare || {}; %>
+<%- include('partials/head') %>
+<main id="main">
+  <article class="section">
+    <div class="wrap article">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
+      <% if (locals.isPreview) { %><p class="notice" style="margin-top:1.5rem">Draft preview: only you can see this until the article is published.</p><% } %>
+      <span class="eyebrow" style="margin-top:2rem"><%= [p.category, p.readTime].filter(Boolean).join(' · ') %></span>
+      <h1 class="display" style="font-size:clamp(2.4rem,5.5vw,4rem);margin:1rem 0 .75rem"><%- h.fmt(p.title) %></h1>
+      <% if (p.date) { %><p class="post__date"><%= p.date %></p><% } %>
+      <% if (p.cover) { %><img class="article__cover" src="<%= p.cover %>" alt=""><% } %>
+      <div class="prose article__body"><%- h.md(p.body) %></div>
+
+      <div class="end-cards">
+        <% if (ec.title) { %>
+        <div class="card">
+          <h3><%- h.fmt(ec.title) %></h3>
+          <p><%= ec.text %></p>
+          <div class="btn-row">
+            <% if (ec.primaryLabel) { %><a class="btn btn--gold" href="<%= h.href(s.navCta && s.navCta.url || '/work-with-me') %>"><%= ec.primaryLabel %></a><% } %>
+            <% if (ec.secondaryLabel) { %><a class="btn btn--ghost" href="/blog"><%= ec.secondaryLabel %></a><% } %>
+          </div>
+        </div>
+        <% } %>
+        <% if (es.title) { %>
+        <div class="card">
+          <h3><%- h.fmt(es.title) %></h3>
+          <p><%= es.text %></p>
+          <div class="btn-row">
+            <% if (es.shareLabel) { %><button class="btn btn--gold" type="button" data-share><%= es.shareLabel %></button><% } %>
+            <% if (es.pdfLabel) { %><button class="btn btn--ghost" type="button" data-print><%= es.pdfLabel %></button><% } %>
+          </div>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </article>
+</main>
+<%- include('partials/foot') %>

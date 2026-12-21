@@ -1,0 +1,31 @@
+<% const m = c.methodology; %>
+<%- include('partials/head') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Design Methodology</span></nav>
+      <% if (m.eyebrow) { %><span class="eyebrow reveal"><%= m.eyebrow %></span><% } %>
+      <h1 class="display reveal"><%- h.fmt(m.title) %><% if (m.subtitle) { %><br><span class="soft"><%= m.subtitle %></span><% } %></h1>
+      <% if (m.lead) { %><p class="lead reveal" data-delay="1"><%= m.lead %></p><% } %>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap laws">
+      <% (m.laws || []).forEach((l, i) => { %>
+      <article class="card law reveal">
+        <div class="law__media"><% if (l.image) { %><img src="<%= l.image %>" alt="<%= l.alt %>" loading="lazy"><% } %></div>
+        <div class="law__body">
+          <span class="law__num"><%= String(i + 1).padStart(2, '0') %></span>
+          <% if (l.law) { %><span class="law__law"><%= l.law %></span><% } %>
+          <h2><%- h.fmt(l.title) %></h2>
+          <p><%= l.text %></p>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+<%- include('partials/foot') %>

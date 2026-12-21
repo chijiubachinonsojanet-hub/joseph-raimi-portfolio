@@ -1,0 +1,92 @@
+<% const cs = p.caseStudy || {}; const steps = cs.steps || []; let fig = 0; %>
+<%- include('partials/head') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/work">Work</a><span aria-hidden="true">/</span><span aria-current="page"><%= p.title %></span></nav>
+      <span class="eyebrow reveal">Case study · Design process</span>
+      <h1 class="display reveal"><%= p.title %></h1>
+      <% if ((p.meta || []).length) { %>
+      <ul class="meta reveal" data-delay="1" style="max-width:820px">
+        <% for (const m of p.meta) { %><li><b><%= m.label %></b><span><%= m.value %></span></li><% } %>
+      </ul>
+      <% } %>
+      <div class="btn-row reveal" data-delay="2" style="margin-top:.5rem">
+        <% if (p.tryUrl) { %><a class="btn btn--gold" href="<%= h.href(p.tryUrl) %>" target="_blank" rel="noopener"><%= p.tryLabel || 'Try it out' %> <%- h.icons.external %></a><% } %>
+        <% if (steps.length) { %><a class="btn btn--ghost" href="#process">Jump to the process</a><% } %>
+      </div>
+    </div>
+  </section>
+
+  <% if (cs.problem || cs.solution) { %>
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap cs-summary">
+      <% if (cs.problem) { %>
+      <div class="card reveal">
+        <span class="eyebrow">Problem</span>
+        <h2 style="margin-top:1rem"><%= cs.problemTitle %></h2>
+        <div class="prose"><%- h.md(cs.problem) %></div>
+      </div>
+      <% } %>
+      <% if (cs.solution) { %>
+      <div class="card reveal" data-delay="1">
+        <span class="eyebrow">Solution</span>
+        <h2 style="margin-top:1rem"><%= cs.solutionTitle %></h2>
+        <div class="prose"><%- h.md(cs.solution) %></div>
+      </div>
+      <% } %>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (steps.length) { %>
+  <section class="section section--tight" id="process" style="scroll-margin-top:90px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Process overview</span>
+        <h2 class="h2"><%- h.fmt(cs.overviewTitle) %></h2>
+      </div>
+      <ol class="steps reveal">
+        <% steps.forEach((st, i) => { %><li><a href="#step-<%= i + 1 %>"><%= st.navLabel || st.title.replace(/\*/g, '') %></a></li><% }) %>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <% steps.forEach((st, i) => { const figs = st.figures || []; const asides = st.asides || []; const last = i === steps.length - 1; %>
+      <div class="cs-step" id="step-<%= i + 1 %>">
+        <div class="cs-step__text reveal">
+          <span class="eyebrow">Step <%= String(i + 1).padStart(2, '0') %></span>
+          <h2><%- h.fmt(st.title) %></h2>
+          <div class="prose"><%- h.md(st.body) %></div>
+          <% if (st.buttonLabel && st.buttonUrl) { %><div><a class="btn btn--ghost" href="<%= h.href(st.buttonUrl) %>" target="_blank" rel="noopener"><%= st.buttonLabel %> <%- h.icons.external %></a></div><% } %>
+        </div>
+        <div class="reveal" data-delay="1" style="display:grid;gap:1.25rem;align-content:start">
+          <% if (figs.length) { %>
+          <div class="<%= figs.length > 1 ? 'figs-2' : 'cs-figs' %>">
+            <% for (const f of figs) { fig++; %>
+            <figure class="fig">
+              <a href="<%= f.image %>"><img src="<%= f.image %>" alt="<%= f.alt || f.caption %>" loading="lazy"></a>
+              <% if (f.caption) { %><figcaption><b>Fig <%= fig %>.</b> <%= f.caption %></figcaption><% } %>
+            </figure>
+            <% } %>
+          </div>
+          <% } %>
+          <% for (const a of asides) { %>
+          <div class="card">
+            <% if (a.eyebrow) { %><span class="eyebrow"><%= a.eyebrow %></span><% } %>
+            <p style="margin:1rem 0 0"><%= a.text %></p>
+          </div>
+          <% } %>
+          <% if (last && p.tryUrl && cs.finalLabel) { %><div><a class="btn btn--gold" href="<%= h.href(p.tryUrl) %>" target="_blank" rel="noopener"><%= cs.finalLabel %> <%- h.icons.external %></a></div><% } %>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <%- include('partials/cta') %>
+</main>
+<%- include('partials/foot') %>

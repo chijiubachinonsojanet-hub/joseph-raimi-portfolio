@@ -1,0 +1,27 @@
+<% const w = c.workPage; %>
+<%- include('partials/head') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Work</span></nav>
+      <h1 class="display reveal"><%- h.fmt(w.title) %></h1>
+      <% if (w.lead) { %><p class="lead reveal" data-delay="1"><%= w.lead %></p><% } %>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap projects">
+      <% for (const p of projects) { %><%- include('partials/project-card', { p, headingTag: 'h2' }) %><% } %>
+      <% if (w.emptyTitle) { %>
+      <div class="placeholder-card reveal">
+        <strong><%= w.emptyTitle %></strong>
+        <% if (w.emptyText) { %><p><%= w.emptyText %></p><% } %>
+        <% if (s.navCta && s.navCta.label) { %><a class="link-arrow" href="<%= h.href(s.navCta.url) %>"><%= s.navCta.label %> <%- h.icons.arrow %></a><% } %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+<%- include('partials/foot') %>

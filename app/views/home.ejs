@@ -1,0 +1,139 @@
+<% const hm = c.home; const hero = hm.hero || {}; %>
+<%- include('partials/head') %>
+<main id="main">
+  <% if ((hm.ticker || []).length) { %>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <% for (let r = 0; r < 2; r++) { for (const t of hm.ticker) { %><span class="ticker__item"><%= t.text %></span><% } } %>
+    </div>
+  </div>
+  <% } %>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="reveal">
+        <p class="hero__hello"><span class="wave" aria-hidden="true">👋</span> <%= hero.hello %></p>
+        <h1 class="display" id="hero-title"><%= hero.firstName %> <em><%= hero.lastName %></em></h1>
+        <% if (hero.role) { %><p class="hero__role"><%- h.fmt(hero.role) %></p><% } %>
+        <% if (hero.tagline) { %><p class="hero__tag"><%= hero.tagline %></p><% } %>
+        <% if (hero.welcome) { %><p class="hero__welcome"><%= hero.welcome %></p><% } %>
+        <div class="hero__actions">
+          <% if (hero.buttonLabel) { %><a class="btn btn--gold" href="<%= h.href(hero.buttonUrl) %>"><%= hero.buttonLabel %> <%- h.icons.arrow %></a><% } %>
+          <%- include('partials/socials') %>
+        </div>
+      </div>
+      <% if (hero.portrait) { %>
+      <div class="portrait reveal" data-delay="2">
+        <div class="portrait__ring" aria-hidden="true"></div>
+        <img src="<%= hero.portrait %>" alt="Portrait of <%= hero.firstName %> <%= hero.lastName %>" fetchpriority="high">
+        <% if (hero.badgeNumber) { %><div class="portrait__badge"><b><%= hero.badgeNumber %></b><span><%= hero.badgeText %></span></div><% } %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+
+  <% const logos = (hm.orgs && hm.orgs.logos) || []; if (logos.length) { %>
+  <section class="section--tight" aria-labelledby="orgs-title">
+    <div class="wrap"><p class="orgs__title reveal" id="orgs-title"><%- h.fmt(hm.orgs.title) %></p></div>
+    <div class="logo-marquee reveal">
+      <div class="logo-marquee__track">
+        <% for (let r = 0; r < 2; r++) { for (const l of logos) { %>
+        <div class="logo-chip"<%- r ? ' aria-hidden="true"' : '' %>><img<%- l.darken ? ' class="is-light"' : '' %> src="<%= l.image %>" alt="<%= r ? '' : l.name %>" loading="lazy"></div>
+        <% } } %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% const sv = hm.services || {}; if ((sv.items || []).length) { %>
+  <section class="section" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><%= sv.eyebrow %></span>
+        <h2 class="h2" id="services-title"><%- h.fmt(sv.title) %></h2>
+      </div>
+      <div class="services">
+        <% sv.items.forEach((it, i) => { %>
+        <article class="card service reveal"<%- i % 2 ? ' data-delay="1"' : '' %>>
+          <span class="service__num" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+          <span class="icon-badge"><%- h.icons[it.icon] || h.icons.star %></span>
+          <h3 class="h3"><%= it.title %></h3>
+          <p><%= it.text %></p>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% const wk = hm.work || {}; const featured = projects.filter(p => p.featured); if (featured.length) { %>
+  <section class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head section-head--row reveal">
+        <div style="display:grid;gap:1rem">
+          <span class="eyebrow"><%= wk.eyebrow %></span>
+          <h2 class="h2" id="work-title"><%- h.fmt(wk.title) %></h2>
+        </div>
+        <% if (wk.linkLabel) { %><a class="link-arrow" href="/work"><%= wk.linkLabel %> <%- h.icons.arrow %></a><% } %>
+      </div>
+      <div class="projects">
+        <% for (const p of featured) { %><%- include('partials/project-card', { p, headingTag: 'h3' }) %><% } %>
+      </div>
+      <% if (wk.moreLabel) { %>
+      <div class="projects-footer reveal"><a class="btn btn--ghost" href="/work"><%= wk.moreLabel %> <%- h.icons.arrow %></a></div>
+      <% } %>
+    </div>
+  </section>
+  <% } %>
+
+  <% const tl = hm.tools || {}; if ((tl.items || []).length) { %>
+  <section class="section" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><%= tl.eyebrow %></span>
+        <h2 class="h2" id="tools-title"><%- h.fmt(tl.title) %></h2>
+      </div>
+      <div class="tools reveal">
+        <% for (const t of tl.items) { %>
+        <div class="tool">
+          <% if (t.image) { %><span class="tool__mark"><img src="<%= t.image %>" alt="" loading="lazy"></span>
+          <% } else { %><span class="tool__mark" style="background:<%= t.color || '#333' %>;color:<%= t.textColor || '#fff' %>"><%= t.abbr %></span><% } %>
+          <%= t.name %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% const st = hm.stats || {}; if ((st.items || []).length) { %>
+  <section class="section section--tight" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow"><%= st.eyebrow %></span>
+        <h2 class="h2" id="why-title"><%- h.fmt(st.title) %></h2>
+      </div>
+      <div class="stats" style="--cols:<%= Math.min(st.items.length, 4) %>">
+        <% st.items.forEach((it, i) => { %>
+        <div class="card stat reveal"<%- i ? ` data-delay="${Math.min(i, 3)}"` : '' %>>
+          <div class="stat__num"><span data-count="<%= Number(it.value) || 0 %>"><%= Number(it.value) || 0 %></span><span><%= it.suffix %></span></div>
+          <div class="stat__label"><%= it.label %></div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% const q = hm.quote || {}; if (q.text) { %>
+  <section class="section quote">
+    <figure class="wrap reveal" style="margin:0 auto">
+      <blockquote><%- h.fmt(q.text) %></blockquote>
+      <% if (q.author) { %><figcaption><%= q.author %></figcaption><% } %>
+    </figure>
+  </section>
+  <% } %>
+
+  <%- include('partials/contact') %>
+</main>
+<%- include('partials/foot') %>

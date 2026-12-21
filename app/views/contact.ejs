@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<main id="main">
+  <div class="wrap" style="padding-top:2.5rem">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page"><%= page.crumb %></span></nav>
+  </div>
+  <%- include('partials/contact', { eyebrow: page.eyebrow }) %>
+</main>
+<%- include('partials/foot') %>

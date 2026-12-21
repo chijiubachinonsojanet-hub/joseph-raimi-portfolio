@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= seo.title || s.general.siteName %></title>
+  <% if (seo.description) { %><meta name="description" content="<%= seo.description %>"><% } %>
+  <meta property="og:title" content="<%= seo.title || s.general.siteName %>">
+  <% if (seo.description) { %><meta property="og:description" content="<%= seo.description %>"><% } %>
+  <% if (s.general.shareImage) { %><meta property="og:image" content="<%= s.general.shareImage %>"><% } %>
+  <% if (locals.noindex) { %><meta name="robots" content="noindex"><% } %>
+  <meta name="theme-color" content="#080807">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080807'/%3E%3Ccircle cx='38' cy='18' r='8' fill='%23E5C168'/%3E%3Cpath d='M14 54c10-4 20-14 26-28 2 14-6 26-26 28Z' fill='%23E5C168'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=<%= assetVersion %>">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="<%= s.general.siteName %>, home">
+      <% if (s.general.logo) { %><img src="<%= s.general.logo %>" alt="<%= s.general.siteName %>" height="56"><% } else { %><span style="font-family:var(--serif);font-size:1.6rem;color:var(--text)"><%= s.general.siteName %></span><% } %>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+    <div class="nav__menu" id="site-menu">
+      <ul class="nav__links">
+        <% for (const item of s.nav || []) { const u = h.href(item.url); const cur = u === currentPath || (u !== '/' && currentPath.startsWith(u + '/')); %>
+        <li><a href="<%= u %>"<%- cur ? ' aria-current="page"' : '' %>><%= item.label %></a></li>
+        <% } %>
+      </ul>
+      <% if (s.navCta && s.navCta.label) { %>
+      <a class="btn btn--gold nav__cta" href="<%= h.href(s.navCta.url) %>"><%= s.navCta.label %></a>
+      <% } %>
+    </div>
+  </div>
+</header>

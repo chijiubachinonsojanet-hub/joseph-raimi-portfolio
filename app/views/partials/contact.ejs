@@ -1,0 +1,51 @@
+<% const cb = s.contactBlock || {}; const ct = s.contact || {}; %>
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <div class="contact__intro reveal">
+      <span class="eyebrow"><%= locals.eyebrow || cb.eyebrow %></span>
+      <h2 class="display" id="contact-title"><span class="soft"><%= cb.titleLine1 %></span><br><em><%= cb.titleLine2 %></em></h2>
+      <% if (cb.text) { %><p class="lead"><%= cb.text %></p><% } %>
+      <ul class="contact__list">
+        <% if (ct.email) { %>
+        <li><span class="icon-badge"><%- h.icons.mail %></span><div><small>E-mail me</small><a href="mailto:<%= ct.email %>"><%= ct.email %></a></div></li>
+        <% } %>
+        <% if (ct.phone) { %>
+        <li><span class="icon-badge"><%- h.icons.phone %></span><div><small>Contact me</small><a href="tel:<%= ct.phone.replace(/[^+\d]/g, '') %>"><%= ct.phone %></a></div></li>
+        <% } %>
+        <% if (ct.location) { %>
+        <li><span class="icon-badge"><%- h.icons.pin %></span><div><small>Location</small><span><%= ct.location %></span></div></li>
+        <% } %>
+      </ul>
+      <%- include('socials') %>
+    </div>
+
+    <form class="form card reveal" data-delay="1" data-contact data-success="<%= cb.successMessage %>" data-email="<%= ct.email %>" novalidate>
+      <h3><%= cb.formTitle %></h3>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="200" required>
+      </div>
+      <div class="field">
+        <label for="f-company">Name of company</label>
+        <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Company or organisation" maxlength="160">
+      </div>
+      <div class="field">
+        <label for="f-subject">Your subject</label>
+        <input id="f-subject" name="subject" type="text" placeholder="What's this about?" maxlength="200" required>
+      </div>
+      <div class="field field--full">
+        <label for="f-message">Your message</label>
+        <textarea id="f-message" name="message" placeholder="Tell me about your project, audience and timeline…" maxlength="5000" required></textarea>
+      </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="form__foot">
+        <button class="btn btn--gold" type="submit"><%= cb.buttonLabel || 'Send message' %> <%- h.icons.arrow %></button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>

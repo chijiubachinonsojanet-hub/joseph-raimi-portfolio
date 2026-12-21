@@ -1,0 +1,96 @@
+<% const a = c.about; const pr = a.profile || {}; %>
+<%- include('partials/head') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About me</span></nav>
+      <h1 class="display reveal"><%- h.fmt(a.title) %></h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap about">
+      <aside class="card profile reveal">
+        <% if (pr.photo) { %><div class="profile__photo"><img src="<%= pr.photo %>" alt="Portrait of <%= pr.name %>"></div><% } %>
+        <h2 class="profile__name"><%= pr.name %></h2>
+        <% if (pr.handle) { %><p class="profile__handle"><%= pr.handle %></p><% } %>
+        <div style="display:flex;justify-content:center"><%- include('partials/socials') %></div>
+        <% if (pr.contactLabel) { %><a class="btn btn--gold" href="/contact"><%= pr.contactLabel %></a><% } %>
+        <% if (pr.cv) { %><a class="btn btn--ghost" href="<%= pr.cv %>" target="_blank" rel="noopener" download><%= pr.cvLabel || 'Download CV' %></a><% } %>
+        <% if (pr.certsLabel) { %><a class="btn btn--ghost" href="#certificates"><%= pr.certsLabel %></a><% } %>
+      </aside>
+
+      <div class="about__body">
+        <% if (a.bio && a.bio.body) { %>
+        <article class="card reveal">
+          <div class="block-title"><span class="icon-badge"><%- h.icons.user %></span><h2><%= a.bio.title %></h2></div>
+          <div class="prose"><%- h.md(a.bio.body) %></div>
+        </article>
+        <% } %>
+
+        <% if (a.experience && (a.experience.items || []).length) { %>
+        <article class="card reveal">
+          <div class="block-title"><span class="icon-badge"><%- h.icons.briefcase %></span><h2><%= a.experience.title %></h2></div>
+          <ol class="timeline">
+            <% for (const e of a.experience.items) { %>
+            <li>
+              <span class="timeline__date"><%= e.dates %></span>
+              <h3><%= e.role %></h3>
+              <% if (e.org) { %><p class="timeline__org"><%= e.org %></p><% } %>
+              <% const bl = h.lines(e.bullets); if (bl.length) { %><ul><% for (const b of bl) { %><li><%= b %></li><% } %></ul><% } %>
+            </li>
+            <% } %>
+          </ol>
+        </article>
+        <% } %>
+
+        <% for (const [key, label, icon] of [['education', 'Relevant coursework:', 'cap'], ['training', 'Modules:', 'medal']]) { const blk = a[key]; if (blk && (blk.items || []).length) { %>
+        <article class="card reveal">
+          <div class="block-title"><span class="icon-badge"><%- h.icons[icon] %></span><h2><%= blk.title %></h2></div>
+          <ol class="timeline">
+            <% for (const e of blk.items) { %>
+            <li>
+              <span class="timeline__date"><%= e.dates %></span>
+              <h3><%= e.title %></h3>
+              <% if (e.org) { %><p class="timeline__org"><%= e.org %></p><% } %>
+              <% if (e.details) { %><p class="coursework"><b><%= label %></b> <%= e.details %></p><% } %>
+            </li>
+            <% } %>
+          </ol>
+        </article>
+        <% } } %>
+
+        <% for (const [key, icon] of [['expertise', 'layers'], ['skills', 'wrench']]) { const blk = a[key]; const items = h.lines(blk && blk.items); if (items.length) { %>
+        <article class="card reveal">
+          <div class="block-title"><span class="icon-badge"><%- h.icons[icon] %></span><h2><%= blk.title %></h2></div>
+          <ul class="chip-list"><% for (const it of items) { %><li><%= it %></li><% } %></ul>
+        </article>
+        <% } } %>
+
+        <% const ce = a.certificates || {}; %>
+        <article class="card reveal" id="certificates" style="scroll-margin-top:100px">
+          <div class="block-title"><span class="icon-badge"><%- h.icons.cert %></span><h2><%= ce.title %></h2></div>
+          <% if ((ce.items || []).length) { %>
+          <div class="certs">
+            <% for (const it of ce.items) { %>
+            <div class="cert">
+              <% if (it.image) { %><a class="cert__img" href="<%= it.image %>" target="_blank" rel="noopener"><img src="<%= it.image %>" alt="<%= it.title %>" loading="lazy"></a><% } %>
+              <div>
+                <h3><%= it.title %></h3>
+                <p><%= [it.issuer, it.year].filter(Boolean).join(' · ') %></p>
+                <% if (it.url) { %><a class="link-arrow" href="<%= h.href(it.url) %>" target="_blank" rel="noopener">Verify <%- h.icons.external %></a><% } %>
+              </div>
+            </div>
+            <% } %>
+          </div>
+          <% } else { %>
+          <p class="notice"><%= ce.emptyText %></p>
+          <% } %>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+<%- include('partials/foot') %>

@@ -1,0 +1,35 @@
+<% const f = s.footer || {}; const ct = s.contact || {}; %>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <% if (f.lead) { %><p class="footer__lead"><%- h.fmt(f.lead) %></p><% } %>
+        <%- include('socials') %>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Explore</h4>
+        <ul>
+          <% for (const item of s.nav || []) { %><li><a href="<%= h.href(item.url) %>"><%= item.label %></a></li><% } %>
+        </ul>
+      </nav>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <% if (ct.email) { %><li><a href="mailto:<%= ct.email %>"><%= ct.email %></a></li><% } %>
+          <% if (ct.phone) { %><li><a href="tel:<%= ct.phone.replace(/[^+\d]/g, '') %>"><%= ct.phone %></a></li><% } %>
+          <% if (ct.location) { %><li><%= ct.location %></li><% } %>
+          <% if (s.navCta && s.navCta.label) { %><li><a href="<%= h.href(s.navCta.url) %>" style="color:var(--gold)"><%= s.navCta.label %> &rarr;</a></li><% } %>
+        </ul>
+      </div>
+    </div>
+    <% if (f.wordmark) { %><p class="wordmark" aria-hidden="true"><%= f.wordmark %></p><% } %>
+  </div>
+  <div class="dust" aria-hidden="true"></div>
+  <div class="wrap footer__bottom">
+    <span><%= (f.copyright || '').replace('{year}', year) %></span>
+    <span><%= f.tagline %></span>
+  </div>
+</footer>
+<script src="/js/main.js?v=<%= assetVersion %>"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<% const links = Object.entries(h.socialIcons).filter(([k]) => s.socials && s.socials[k]); %>
+<% if (links.length) { %>
+<ul class="socials" aria-label="Social profiles">
+  <% for (const [k, ic] of links) { %>
+  <li><a href="<%= h.href(s.socials[k]) %>" target="_blank" rel="noopener" aria-label="<%= ic.label %>"><%- ic.svg %></a></li>
+  <% } %>
+</ul>
+<% } %>

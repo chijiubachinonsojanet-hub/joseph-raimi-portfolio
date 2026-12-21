@@ -1,0 +1,10 @@
+app/node_modules
+app/data
+.env
+.env.*
+*.md
+.git
+.gitignore
+docker-compose.yml
+Dockerfile
+.dockerignore

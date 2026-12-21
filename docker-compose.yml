@@ -1,0 +1,14 @@
+services:
+  portfolio:
+    build: .
+    image: joseph-raimi-portfolio:latest
+    container_name: joseph-raimi-portfolio
+    ports:
+      - "8095:3000"
+    env_file: .env
+    volumes:
+      - portfolio-data:/data
+    restart: unless-stopped
+
+volumes:
+  portfolio-data:

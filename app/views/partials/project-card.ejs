@@ -1,0 +1,20 @@
+<% const cs = p.caseStudy || {}; const link = cs.enabled ? '/work/' + p.slug : null; %>
+<article class="card project reveal">
+  <% if (link) { %><a class="project__media" href="<%= link %>" tabindex="-1" aria-hidden="true"><% } else { %><div class="project__media"><% } %>
+    <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } %>
+  <%- link ? '</a>' : '</div>' %>
+  <div class="project__body">
+    <% if (p.tag) { %><span class="tag"><%= p.tag %></span><% } %>
+    <<%= headingTag %> class="project__title"><%= p.title %></<%= headingTag %>>
+    <% if (p.summary) { %><p><%= p.summary %></p><% } %>
+    <% if ((p.meta || []).length) { %>
+    <ul class="meta">
+      <% for (const m of p.meta) { %><li><b><%= m.label %></b><span><%= m.value %></span></li><% } %>
+    </ul>
+    <% } %>
+    <div class="btn-row">
+      <% if (p.tryUrl) { %><a class="btn btn--gold" href="<%= h.href(p.tryUrl) %>" target="_blank" rel="noopener"><%= p.tryLabel || 'Try it out' %> <%- h.icons.external %></a><% } %>
+      <% if (link) { %><a class="btn btn--ghost" href="<%= link %>">Design process</a><% } %>
+    </div>
+  </div>
+</article>

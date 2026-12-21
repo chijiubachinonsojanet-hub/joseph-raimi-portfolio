@@ -1,0 +1,16 @@
+<% const cta = s.ctaBand || {}; %>
+<% if (cta.title) { %>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <% if (cta.eyebrow) { %><span class="eyebrow"><%= cta.eyebrow %></span><% } %>
+      <h2 class="h2"><%- h.fmt(cta.title) %></h2>
+      <% if (cta.text) { %><p class="lead"><%= cta.text %></p><% } %>
+      <div class="btn-row" style="justify-content:center">
+        <% if (cta.primaryLabel) { %><a class="btn btn--gold" href="<%= h.href(cta.primaryUrl) %>"><%= cta.primaryLabel %> <%- h.icons.arrow %></a><% } %>
+        <% if (cta.secondaryLabel) { %><a class="btn btn--ghost" href="<%= h.href(cta.secondaryUrl) %>"><%= cta.secondaryLabel %></a><% } %>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>

@@ -1,0 +1,19 @@
+{
+  "name": "joseph-raimi-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Joseph Raimi portfolio with a built-in content admin.",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "marked": "^15.0.0",
+    "multer": "^2.0.0"
+  }
+}

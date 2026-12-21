@@ -1,0 +1,344 @@
+{
+  "settings": {
+    "general": {
+      "siteName": "Joseph Raimi",
+      "logo": "/assets/img/logo.png",
+      "shareImage": "/assets/img/logo-bg.png"
+    },
+    "contact": {
+      "email": "josephraimi12@gmail.com",
+      "phone": "+234 907 059 4706",
+      "location": "Festac Town, Lagos, Nigeria, West Africa"
+    },
+    "socials": { "linkedin": "", "x": "", "instagram": "", "facebook": "" },
+    "nav": [
+      { "label": "Home", "url": "/" },
+      { "label": "Work", "url": "/work" },
+      { "label": "About", "url": "/about" },
+      { "label": "Design Methodology", "url": "/methodology" },
+      { "label": "Contact", "url": "/contact" },
+      { "label": "Blog", "url": "/blog" }
+    ],
+    "navCta": { "label": "Work with me", "url": "/work-with-me" },
+    "ctaBand": {
+      "eyebrow": "Let's work together",
+      "title": "Have a learning problem *worth solving?*",
+      "text": "From a single scenario-based module to a full EdTech product, I'll help you turn it into learning that lasts.",
+      "primaryLabel": "Work with me",
+      "primaryUrl": "/work-with-me",
+      "secondaryLabel": "See my work",
+      "secondaryUrl": "/work"
+    },
+    "contactBlock": {
+      "eyebrow": "Contact",
+      "titleLine1": "Write to me.",
+      "titleLine2": "I will write back.",
+      "text": "Let's work together. Tell me about your learners, your goals and your timeline, and I'll reply with how I can help.",
+      "formTitle": "Write your message",
+      "buttonLabel": "Send message",
+      "successMessage": "Thank you, your message is on its way. I'll write back soon."
+    },
+    "footer": {
+      "lead": "Practical learning,\n*designed to last.*",
+      "wordmark": "Joseph Raimi",
+      "copyright": "© {year} Joseph Raimi. All rights reserved.",
+      "tagline": "Learning Architecture · Lagos, Nigeria"
+    }
+  },
+
+  "home": {
+    "seo": {
+      "title": "Joseph Raimi | Instructional Designer & eLearning Developer",
+      "description": "Joseph Raimi is an instructional designer, eLearning developer and end-to-end EdTech product designer building practical learning experiences that are designed to last."
+    },
+    "ticker": [
+      { "text": "Latest work & featured" },
+      { "text": "Instructional design" },
+      { "text": "eLearning development" },
+      { "text": "Educational game design" },
+      { "text": "EdTech product design" },
+      { "text": "Learning architecture" }
+    ],
+    "hero": {
+      "hello": "Hi, I am",
+      "firstName": "Joseph",
+      "lastName": "Raimi",
+      "role": "I am an **Instructional Designer**, **eLearning Developer** and an **end-to-end EdTech Product Designer**.",
+      "tagline": "I build practical learning experiences that are designed to last.",
+      "welcome": "You are welcome to my portfolio.",
+      "buttonLabel": "Explore my work",
+      "buttonUrl": "/work",
+      "portrait": "/assets/img/joseph-cutout.png",
+      "badgeNumber": "3+",
+      "badgeText": "Years designing learning"
+    },
+    "orgs": {
+      "title": "*Teams and organisations* I've had the privilege to work with",
+      "logos": [
+        { "name": "Code Fourteen", "image": "/assets/img/orgs/code4teen.png", "darken": false },
+        { "name": "WeGroup Consulting", "image": "/assets/img/orgs/wegroup.png", "darken": false },
+        { "name": "QubitHQ", "image": "/assets/img/orgs/qubithq.png", "darken": true },
+        { "name": "Codva Creatives", "image": "/assets/img/orgs/codva.png", "darken": false },
+        { "name": "Schoolinka", "image": "/assets/img/orgs/schoolinka.png", "darken": false },
+        { "name": "KeelWorks", "image": "/assets/img/orgs/keelworks.png", "darken": false }
+      ]
+    },
+    "services": {
+      "eyebrow": "What I do best",
+      "title": "My *expertise*",
+      "items": [
+        { "icon": "layers", "title": "Instructional Design", "text": "I translate complex topics into structured, outcome-driven learning experiences by combining learning science, cognitive UX principles and action mapping to help learners retain and apply what matters." },
+        { "icon": "play", "title": "eLearning Development", "text": "I build responsive, SCORM- and xAPI-compliant digital courses, blending interactive scenarios, microlearning, AI-supported learning and AI-enhanced workflows that work seamlessly across devices." },
+        { "icon": "game", "title": "Educational Game Design", "text": "I apply game mechanics, branching storytelling and meaningful feedback loops to create interactive learning experiences that boost motivation and turn passive study into active problem-solving." },
+        { "icon": "bulb", "title": "EdTech Product Design", "text": "I design end-to-end learning products, combining learner research, clean UI and practical UX to build tools that work in real-world learning environments." }
+      ]
+    },
+    "work": {
+      "eyebrow": "What I have built",
+      "title": "My work & *design process*",
+      "linkLabel": "Explore more work",
+      "moreLabel": "See more projects"
+    },
+    "tools": {
+      "eyebrow": "What I use to work",
+      "title": "My tools *box*",
+      "items": [
+        { "name": "Storyline 360", "abbr": "SL", "color": "#C2410C", "textColor": "#FFFFFF", "image": "" },
+        { "name": "Rise 360", "abbr": "R", "color": "#0E7490", "textColor": "#FFFFFF", "image": "" },
+        { "name": "Canva", "abbr": "Ca", "color": "#00A3AA", "textColor": "#FFFFFF", "image": "" },
+        { "name": "Unity", "abbr": "U", "color": "#2B2B2B", "textColor": "#FFFFFF", "image": "" },
+        { "name": "Adobe Illustrator", "abbr": "Ai", "color": "#330000", "textColor": "#FF9A00", "image": "" },
+        { "name": "Figma", "abbr": "F", "color": "#A259FF", "textColor": "#FFFFFF", "image": "" },
+        { "name": "JavaScript", "abbr": "JS", "color": "#F7DF1E", "textColor": "#111111", "image": "" },
+        { "name": "Vyond", "abbr": "V", "color": "#E8590C", "textColor": "#FFFFFF", "image": "" },
+        { "name": "Synthesia", "abbr": "S", "color": "#4F46E5", "textColor": "#FFFFFF", "image": "" },
+        { "name": "Microsoft Office", "abbr": "O", "color": "#D83B01", "textColor": "#FFFFFF", "image": "" },
+        { "name": "AiTeacha", "abbr": "AT", "color": "#5B3CC4", "textColor": "#FFFFFF", "image": "/assets/img/tools/aiteacha.png" }
+      ]
+    },
+    "stats": {
+      "eyebrow": "Why work with me",
+      "title": "Results you can *count*",
+      "items": [
+        { "value": 10, "suffix": "+", "label": "Completed projects" },
+        { "value": 4, "suffix": "+", "label": "Happy clients" },
+        { "value": 3, "suffix": "+", "label": "Years experience" }
+      ]
+    },
+    "quote": {
+      "text": "“Great educational innovation isn't guesswork; it is the deliberate fusion of *Learning Architecture and Engineering* with Learning Science.”",
+      "author": "Joseph Raimi"
+    }
+  },
+
+  "workPage": {
+    "seo": { "title": "Work | Joseph Raimi", "description": "Selected instructional design and eLearning projects by Joseph Raimi, with the design process behind each one." },
+    "title": "My *work*",
+    "lead": "Selected learning experiences I've designed and built, each with the full story of how it came together: from the business goal and action map to the storyboard, prototype and final build.",
+    "emptyTitle": "More projects coming soon",
+    "emptyText": "New case studies are being written up. In the meantime, let's talk about yours."
+  },
+
+  "about": {
+    "seo": { "title": "About | Joseph Raimi", "description": "About Joseph Raimi: experience, education and training in instructional design, eLearning development and EdTech." },
+    "title": "About *me*",
+    "profile": {
+      "photo": "/assets/img/joseph-cutout.png",
+      "name": "Joseph Raimi",
+      "handle": "@josephraimi",
+      "contactLabel": "Contact me",
+      "cv": "",
+      "cvLabel": "Get my CV here",
+      "certsLabel": "Certificates & awards"
+    },
+    "bio": {
+      "title": "About me",
+      "body": "I am a creative, results-driven Instructional Designer and eLearning Developer who blends pedagogy, technology, learning science and visual design to build engaging, learner-centred learning experiences.\n\nWith expertise in eLearning development, curriculum design and EdTech integration, I create practical solutions that align with clear learning goals and drive measurable performance."
+    },
+    "experience": {
+      "title": "Experience",
+      "items": [
+        { "dates": "Oct 2026 – Present", "role": "Instructional Designer", "org": "Code Fourteen Limited · Lagos, Nigeria", "bullets": "Reviewing a mathematics curriculum for learners aged 7–9 and recommending an adapted version for digitalisation, using educational frameworks and theories to justify adaptation choices.\nAligning learning objectives and content to achieve SMART outcomes, boosting assessment pass rates by 75%." },
+        { "dates": "Oct 2025 – May 2026", "role": "Learning Content Developer (Contract)", "org": "WeGroup Consulting · Lagos, Nigeria", "bullets": "Worked with subject matter experts and instructional designers to identify skill gaps across 200+ corporate learners, and raised assessment pass rates by 20% by designing data-driven in-class assessments and knowledge checks to track performance trends.\nCreated standardised classroom facilitator training materials for 50+ senior executive learners, and cut instructor preparation time by 30% by developing comprehensive instructor guides, slide decks, participant workbooks, activities and job aids." },
+        { "dates": "Sep 2025 – Jan 2026", "role": "eLearning Developer (Contract)", "org": "QubitHQ · Lagos, Nigeria", "bullets": "Led a team of developers and instructional designers in designing an AI-powered simulation tool for the sales department, training staff on effective strategies for selling shares.\nUsed advanced generative tools (including ChatGPT, Claude and Synthesia) to script, storyboard and deploy AI-driven, scenario-based online interactive modules." },
+        { "dates": "Jun 2025 – May 2026", "role": "eLearning Developer", "org": "Codva Creatives Limited", "bullets": "Reduced external video production costs by 40% by creating custom animated graphics and interactive eLearning videos in-house with Vyond and Storyline 360.\nDeveloped scenario-based online interactive modules in Articulate Storyline 360, aligning progression, rewards and feedback mechanics with instructional objectives to maximise intrinsic engagement." }
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "items": [
+        { "dates": "2019 – 2024", "title": "B.Sc. Ed. Technology Education (Building/Woodwork Technology)", "org": "University of Lagos", "details": "Basic Principles of Curriculum Development and Instruction, Foundations of Education, Introduction to Educational Technology and ICT, Measurement and Evaluation, Administration and Facility Planning in Technology Education, Introduction to Educational Management, Research Methods and Statistics, and Guidance and Counselling for Teachers." },
+        { "dates": "2014 – 2017", "title": "NCE (Nigeria Certificate in Education), Building Technology Education", "org": "Adeniran Ogunsanya College of Education", "details": "Curriculum Studies, Principles and Methods of Teaching, Educational Technology: Theory & Practical, Introduction to Computer Studies, Educational Administration, Planning and Supervision, Measurement and Evaluation, Introduction to Research Methods, and Introduction to the Theory & Practice of Guidance and Counselling." }
+      ]
+    },
+    "training": {
+      "title": "Selected professional training (EdTech)",
+      "items": [
+        { "dates": "2025", "title": "Instructional Designer & eLearning Development Bootcamp", "org": "Schoolinka", "details": "Instructional design foundations and frameworks (learning theories: Behaviourism, Cognitivism, Constructivism, Connectivism), needs analysis, end-to-end course structuring with frameworks like ADDIE, curriculum mapping and storyboarding, authoring and visual design tools (Articulate 360, Rise 360, Canva, Adobe Spark), and a capstone portfolio project." },
+        { "dates": "2024", "title": "eLearning Developer Bootcamp", "org": "LEAP Africa", "details": "The eLearning industry and its career opportunities, instructional design methodologies, the ADDIE model, needs analysis and measurable learning objectives, visual design basics, AI for eLearning, finding your voice, ethics in eLearning development, recording execution, community management and networking, storytelling and self-direction, evaluation, understanding LMSs, and a capstone portfolio project." }
+      ]
+    },
+    "expertise": {
+      "title": "Expertise / Services",
+      "items": "Instructional Design\neLearning Development\nEducational Game Design\nEdTech Product Design\nAction Mapping\nStoryboarding\nCurriculum Design\nAssessment Design\nSCORM & xAPI\nAI-enhanced Learning"
+    },
+    "skills": {
+      "title": "Skills & tools",
+      "items": "Articulate Storyline 360\nRise 360\nCanva\nUnity\nAdobe Illustrator\nFigma\nJavaScript\nVyond\nSynthesia\nMicrosoft Office\nAiTeacha"
+    },
+    "certificates": {
+      "title": "Certificates & awards",
+      "emptyText": "Certificates and awards will be added here soon.",
+      "items": []
+    }
+  },
+
+  "methodology": {
+    "seo": { "title": "Design Methodology | Joseph Raimi", "description": "Joseph Raimi's eLearning design methodology, grounded in the 4 Laws of Learner-Centred UX." },
+    "eyebrow": "Design methodology",
+    "title": "Grounded in the *4 Laws*",
+    "subtitle": "of Learner-Centred UX",
+    "lead": "Rather than relying on passive slide decks, my eLearning development process is grounded in the 4 Laws of Learner-Centred UX to maximise learner engagement, comprehension and long-term retention.",
+    "laws": [
+      { "law": "Miller's Law", "title": "Cognitive *chunking*", "text": "Complex topics are broken into focused, bite-sized micro-modules (3–5 core concepts per unit) to prevent information overload.", "image": "/assets/img/method/chunking.jpg", "alt": "Scattered dots regrouped into three tidy rows of three" },
+      { "law": "Jakob's & Fitts's Laws", "title": "Frictionless *navigation*", "text": "Course interfaces follow familiar, intuitive patterns with accessible, responsive controls across desktop and mobile devices.", "image": "/assets/img/method/navigation.png", "alt": "A desktop course layout adapting to a mobile screen with the same familiar controls" },
+      { "law": "Hick's & Tesler's Laws", "title": "Focused *interactivity*", "text": "I distil complex subject matter into clear, guided decision-making scenarios without overwhelming learners with unnecessary menu clutter.", "image": "/assets/img/method/interactivity.jpg", "alt": "A cluttered interface simplified into three clear choices" },
+      { "law": "Peak-End Rule", "title": "Memorable *learning arcs*", "text": "Every module is structured around a high-engagement interactive scenario (“the peak”) and a practical, confidence-building wrap-up (“the end”).", "image": "/assets/img/method/peak-end.jpg", "alt": "An engagement curve with a high peak and a positive end" }
+    ]
+  },
+
+  "blogPage": {
+    "seo": { "title": "Blog | Joseph Raimi", "description": "The Science of Better Learning: guides on architecting, adapting and scaling digital curricula." },
+    "eyebrow": "Blog",
+    "title": "The Science of *Better Learning.*",
+    "lead": "Guides on architecting, adapting and scaling digital curricula: how cognitive science drives mastery, why traditional lessons fail, how learning engineers build, and the AI and EdTech breakthroughs shaping education in 2027.",
+    "upcoming": [
+      { "word": "Mastery", "category": "Learning science", "title": "How cognitive science drives mastery", "text": "What memory research tells us about designing courses people actually remember." },
+      { "word": "Lessons", "category": "Instructional design", "title": "Why traditional lessons fail", "text": "Passive slides, information dumps and quizzes that test recall, and what to build instead." },
+      { "word": "Build", "category": "Learning engineering", "title": "How learning engineers build", "text": "From action map to storyboard to prototype: a look inside the build process." }
+    ],
+    "endCta": {
+      "title": "Turn what you learned into a *learning product.*",
+      "text": "Reading about great learning design, ideas and new innovations is one thing. Building it is another. Whether you need a custom eLearning course, a gamified training module or an EdTech product built from scratch, I help teams transform complex ideas into engaging, science-backed learning experiences that stick.",
+      "primaryLabel": "Work with me",
+      "secondaryLabel": "Explore other articles"
+    },
+    "endShare": {
+      "title": "Share these insights with *your team.*",
+      "text": "Building better learning experiences is a team effort. Send this article to your colleagues, or download a clean, print-ready PDF copy to review in your next planning session.",
+      "shareLabel": "Share post",
+      "pdfLabel": "Download PDF"
+    }
+  },
+
+  "contactPage": {
+    "contact": {
+      "crumb": "Contact",
+      "eyebrow": "Contact",
+      "seo": { "title": "Contact | Joseph Raimi", "description": "Get in touch with Joseph Raimi about instructional design, eLearning development and EdTech projects." }
+    },
+    "workWithMe": {
+      "crumb": "Work with me",
+      "eyebrow": "Work with me",
+      "seo": { "title": "Work with me | Joseph Raimi", "description": "Hire Joseph Raimi for instructional design, eLearning development, educational game design or EdTech product design." }
+    }
+  },
+
+  "projects": {
+    "items": [
+      {
+        "title": "Protecting Patient Privacy",
+        "slug": "protecting-patient-privacy",
+        "published": true,
+        "featured": true,
+        "tag": "Scenario-based eLearning",
+        "image": "/assets/img/case/hifi-nurse.png",
+        "summary": "A branching, scenario-based course that helps nurses handle visitor requests for patient information with empathy and confidence, without breaching privacy rules.",
+        "meta": [
+          { "label": "Audience", "value": "Nurses at Quick Health Hospital" },
+          { "label": "Responsibilities", "value": "Instructional design, action mapping, storyboarding, style guide, mockups, prototype, visual and graphic design & eLearning development" },
+          { "label": "Tools", "value": "Articulate Storyline 360, Figma" }
+        ],
+        "tryUrl": "",
+        "tryLabel": "Try it out",
+        "seo": { "title": "Protecting Patient Privacy: Design Process | Joseph Raimi", "description": "How Joseph Raimi designed and built a scenario-based eLearning course that helps nurses protect patient privacy, from action map to final development." },
+        "caseStudy": {
+          "enabled": true,
+          "problemTitle": "What wasn't working",
+          "problem": "Nurses at Quick Health Hospital were sharing patients' health information with visitors who weren't authorised to receive it, often when those visitors became upset. Knowing the privacy policy wasn't enough; nurses needed to practise responding firmly and kindly in the moment.",
+          "solutionTitle": "What I built",
+          "solution": "A scenario-based eLearning course in Articulate Storyline 360. Nurses work through realistic visitor interactions, see the consequences of their choices, and can call on a mentor, Liya, for guidance. Every scenario traces back to one business goal: reduce non-compliant disclosures by 20% in six months.",
+          "overviewTitle": "From goal to *finished course*",
+          "finalLabel": "Try the full project",
+          "steps": [
+            {
+              "title": "Action *map*", "navLabel": "Action map",
+              "body": "While working closely with the nurse SME, I used the Action Mapping process developed by Cathy Moore to focus on what nurses needed to *do* to protect patient privacy, not just what they needed to know.\n\nAfter defining the business goal, “reduce non-compliant disclosures of patient health information by nurses by 20% in 6 months at Quick Health Hospital”, the action map revealed three key behavioural changes that formed the foundation for the scenario-based eLearning.",
+              "buttonLabel": "View action map", "buttonUrl": "/assets/img/case/action-map.jpg",
+              "figures": [
+                { "image": "/assets/img/case/action-map.jpg", "caption": "Action map with the specific goal and 3 observable actions highlighted.", "alt": "Action map: the business goal branches into three observable actions, each with supporting practices" }
+              ],
+              "asides": []
+            },
+            {
+              "title": "Text-based *storyboard*", "navLabel": "Text-based storyboard",
+              "body": "Next, I created a detailed text-based storyboard including visual notes, programming logic and voice-over scripts to guide development. The scenarios were built directly from the priority actions identified in the action map.\n\nWith input from my SME, I crafted realistic storylines that helped learners experience the real-world impact of their choices. Learners progress through a series of branching scenarios involving visitor interactions, with each choice resulting in contextual feedback: positive reinforcement for correct actions, or consequences for missteps.\n\nLearners don't retry questions. Instead, they move forward and receive a performance summary at the end of the course. A mentor named Liya is available throughout to offer guidance and reinforce best practice when requested, supporting learner confidence and professional growth.",
+              "buttonLabel": "", "buttonUrl": "",
+              "figures": [
+                { "image": "/assets/img/case/storyboard.png", "caption": "Excerpt of the storyboard showing character prompts, visual and programming notes.", "alt": "Storyboard excerpt with character prompts, visual notes and programming notes" }
+              ],
+              "asides": []
+            },
+            {
+              "title": "Visual *mockups*", "navLabel": "Visual mockups",
+              "body": "With the storyboard approved, I used Figma to create a mood board, style guide and wireframes to establish the visual identity and user experience of the course. This ensured consistency across slides and streamlined development.\n\nI chose a professional palette of clinical blues and calm neutrals to reflect a hospital setting while staying approachable. Using assets from Freepik and Articulate Storyline characters, I designed and refined high-fidelity mockups of each scene.\n\nThese mockups settled key UI elements such as character placement, mentor prompts, dialogue boxes and interactive buttons, so the course was intuitive, engaging and visually cohesive.",
+              "buttonLabel": "", "buttonUrl": "",
+              "figures": [
+                { "image": "/assets/img/case/style-guide.png", "caption": "Style guide.", "alt": "Course style guide with colours, type and UI elements" },
+                { "image": "/assets/img/case/mood-board.png", "caption": "Mood board.", "alt": "Mood board of clinical blues, calm neutrals and hospital imagery" },
+                { "image": "/assets/img/case/wireframe.png", "caption": "Wireframe mockup.", "alt": "Wireframe of a scene layout" },
+                { "image": "/assets/img/case/hifi-nurse.png", "caption": "High-fidelity mockup of the nurse with a supervisor.", "alt": "High-fidelity scene: a supervisor alerts a nurse to rising non-compliance" },
+                { "image": "/assets/img/case/wireframe-question.png", "caption": "Wireframe mockup of a question slide.", "alt": "Wireframe of a question slide" },
+                { "image": "/assets/img/case/hifi-question.jpg", "caption": "High-fidelity mockup of a question slide.", "alt": "High-fidelity question slide with answer choices" }
+              ],
+              "asides": []
+            },
+            {
+              "title": "Interactive *prototype*", "navLabel": "Interactive prototype",
+              "body": "I built an interactive prototype in Articulate Storyline 360 to test the course flow, interactive elements and usability. It was shared with instructional designers and a small group of nurses for early feedback.\n\nTheir insights pointed to smoother transitions, clearer instructions and minor interface tweaks. I also made sure the course worked seamlessly on both desktop and mobile. These refinements improved the overall flow and produced a polished, learner-friendly experience.",
+              "buttonLabel": "", "buttonUrl": "",
+              "figures": [
+                { "image": "/assets/img/case/expert-feedback.png", "caption": "Expert feedback.", "alt": "Expert feedback comments on the prototype" }
+              ],
+              "asides": []
+            },
+            {
+              "title": "Full *development*", "navLabel": "Full development",
+              "body": "Once the prototype feedback was in, I moved to full development. This stage went quickly because the key design and programming decisions had already been resolved during prototyping.\n\nI added subtle sound effects, such as ambient hospital sounds, soft button clicks and dialogue cues, to add engagement and realism. I built out the remaining scenes and interactions using states, layers, triggers (standard and conditional) and variables, so the experience responds to each learner's choices.\n\nThis stage was especially rewarding: it deepened my technical skills in Articulate Storyline 360 and brought the prototype to completion.",
+              "buttonLabel": "", "buttonUrl": "",
+              "figures": [
+                { "image": "/assets/img/case/dev-q1.png", "caption": "Storyline development of question 1.", "alt": "Storyline development view of question 1" },
+                { "image": "/assets/img/case/dev-q1-b.png", "caption": "Question 1, choice B consequence.", "alt": "Storyline development view of the consequence for question 1, choice B" },
+                { "image": "/assets/img/case/dev-q2.png", "caption": "Storyline development of question 2.", "alt": "Storyline development view of question 2" },
+                { "image": "/assets/img/case/dev-q2-a.png", "caption": "Question 2, choice A consequence.", "alt": "Storyline development view of the consequence for question 2, choice A" }
+              ],
+              "asides": []
+            },
+            {
+              "title": "Results & key *takeaways*", "navLabel": "Results & takeaways",
+              "body": "Completing this project gave me a stronger, end-to-end understanding of the instructional design process using the ADDIE framework, from initial analysis to final development. I learned how to:\n\n- Investigate the root problem and assess whether eLearning is the right solution\n- Use action mapping to align every element of the course with the company's performance goals\n- Manage iterative feedback and maintain quality throughout development\n- Build immersive, story-driven eLearning that targets real behaviour change",
+              "buttonLabel": "", "buttonUrl": "",
+              "figures": [],
+              "asides": [
+                { "eyebrow": "Designing with empathy", "text": "One of the most rewarding parts was learning to design with empathy, using realistic scenarios that address the emotional and ethical sides of healthcare practice. I also became more detail-oriented, recognising how spacing, character expression and accessible colour contrast contribute to inclusivity and learner clarity." },
+                { "eyebrow": "What's next", "text": "The next step is implementation and evaluation. Six months after launch, I'll review the data to see whether the goal of reducing privacy breaches by 20% was met. If not, I'll revise and expand the course, possibly with additional scenarios or by blending the training with live coaching sessions." }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "posts": { "items": [] }
+}

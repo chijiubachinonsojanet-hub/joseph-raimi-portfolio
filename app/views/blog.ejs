@@ -1,0 +1,38 @@
+<% const b = c.blogPage; %>
+<%- include('partials/head') %>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+      <% if (b.eyebrow) { %><span class="eyebrow reveal"><%= b.eyebrow %></span><% } %>
+      <h1 class="display reveal"><%- h.fmt(b.title) %></h1>
+      <% if (b.lead) { %><p class="lead reveal" data-delay="1"><%= b.lead %></p><% } %>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="posts">
+        <% posts.forEach((p, i) => { %>
+        <a class="card post reveal" href="/blog/<%= p.slug %>"<%- i % 3 ? ` data-delay="${i % 3}"` : '' %>>
+          <div class="post__thumb"><% if (p.cover) { %><img src="<%= p.cover %>" alt="" loading="lazy"><% } else { %><span><%= p.coverWord || 'Read' %></span><% } %></div>
+          <span class="post__meta"><%= [p.date, p.category].filter(Boolean).join(' · ') %></span>
+          <h2 class="post__title"><%- h.fmt(p.title) %></h2>
+          <% if (p.excerpt) { %><p><%= p.excerpt %></p><% } %>
+        </a>
+        <% }) %>
+        <% (b.upcoming || []).forEach((u, i) => { %>
+        <article class="card post post--soon reveal"<%- (posts.length + i) % 3 ? ` data-delay="${(posts.length + i) % 3}"` : '' %>>
+          <div class="post__thumb"><span><%= u.word %></span></div>
+          <span class="post__meta">Coming soon<%= u.category ? ' · ' + u.category : '' %></span>
+          <h2 class="post__title"><%= u.title %></h2>
+          <% if (u.text) { %><p><%= u.text %></p><% } %>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/cta') %>
+</main>
+<%- include('partials/foot') %>
