@@ -1,3 +1,6 @@
+# Self-hosted setup: the app plus its own Postgres.
+# To use Supabase (or another hosted Postgres) instead, set DATABASE_URL in .env;
+# the bundled "db" service is then simply unused.
 services:
   portfolio:
     build: .
@@ -6,9 +9,31 @@ services:
     ports:
       - "8095:3000"
     env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://portfolio:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/portfolio?sslmode=disable}
     volumes:
-      - portfolio-data:/data
+      - portfolio-data:/data   # uploads, only used when BLOB_READ_WRITE_TOKEN is not set
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    container_name: joseph-raimi-portfolio-db
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_DB: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - portfolio-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
     restart: unless-stopped
 
 volumes:
   portfolio-data:
+  portfolio-db:

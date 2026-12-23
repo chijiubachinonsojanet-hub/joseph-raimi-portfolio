@@ -559,11 +559,38 @@ async function openHistory(key) {
 }
 
 /* ================= Media ================= */
+const UPLOAD_OK = /\.(png|jpe?g|webp|gif|pdf)$/i;
+const UPLOAD_MAX = 15 * 1024 * 1024;
+
+/* With Vercel Blob, each file goes straight from the browser to Blob storage using a
+   one-file token from the server (serverless functions can't receive bodies over 4.5 MB),
+   then the server checks the file's signature. Without Blob, files are posted to the server. */
+async function uploadDirect(files) {
+  const saved = [];
+  const rejected = [];
+  let put = null;
+  for (const f of files) {
+    if (!UPLOAD_OK.test(f.name) || f.size > UPLOAD_MAX) { rejected.push(f.name); continue; }
+    const t = await api("POST", "/media/token", { name: f.name, size: f.size });
+    if (!t.direct) return null; // server stores files itself
+    put ||= (await import("./vendor/blob-client.js")).put;
+    await put(t.pathname, f, { access: "public", token: t.token, contentType: t.contentType });
+    try { saved.push(await api("POST", "/media/verify", { name: t.name })); }
+    catch (e) { if (e.body?.rejected) rejected.push(f.name); else throw e; }
+  }
+  return { files: saved, rejected };
+}
+
 async function uploadFiles(fileList) {
-  const fd = new FormData();
-  for (const f of fileList) fd.append("files", f);
-  const r = await api("POST", "/media", fd);
+  const files = [...fileList];
+  let r = await uploadDirect(files);
+  if (!r) {
+    const fd = new FormData();
+    for (const f of files) fd.append("files", f);
+    r = await api("POST", "/media", fd);
+  }
   if (r.rejected?.length) toast(`Skipped (not a valid file): ${r.rejected.join(", ")}`, "error");
+  if (!r.files.length) throw new Error("No valid files. Allowed: PNG, JPG, WEBP, GIF, PDF (max 15 MB each).");
   toast(`${r.files.length} file(s) uploaded.`);
   return r.files;
 }
