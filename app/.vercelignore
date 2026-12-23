@@ -1,0 +1,5 @@
+# Never upload local data (old SQLite database, uploads) or tests to Vercel.
+data/
+test/
+.env
+.env.*

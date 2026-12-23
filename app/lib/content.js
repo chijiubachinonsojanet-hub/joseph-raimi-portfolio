@@ -2,29 +2,33 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
-import { getContent, setContent } from "./db.js";
+import { getAllContent, insertContentIfMissing } from "./db.js";
 import { sectionKeys } from "./schema.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const seed = JSON.parse(fs.readFileSync(path.join(here, "..", "seed", "content.json"), "utf8"));
+export const seed = JSON.parse(fs.readFileSync(path.join(here, "..", "seed", "content.json"), "utf8"));
 
 /* Load seed content for any section not yet in the database. */
-export function seedContent() {
+export async function seedContent() {
   for (const key of sectionKeys) {
-    if (getContent(key) === null && seed[key]) setContent(key, seed[key], "seed");
+    if (seed[key]) await insertContentIfMissing(key, seed[key], "seed");
   }
 }
 
-/* In-memory cache, cleared on every save. */
-let cache = null;
-export function loadAll() {
-  if (!cache) {
-    cache = {};
-    for (const key of sectionKeys) cache[key] = getContent(key) ?? seed[key] ?? {};
-  }
-  return cache;
+/* All sections, read fresh from the database (one query).
+   There is deliberately no cross-request cache: on serverless hosts each instance has its own
+   memory, so a cache cleared by a save on one instance would stay stale on the others.
+   Use contentFor(req) to load once per request. */
+export async function loadAll() {
+  const rows = await getAllContent();
+  const out = {};
+  for (const key of sectionKeys) out[key] = rows[key] ?? seed[key] ?? {};
+  return out;
 }
-export function invalidate() { cache = null; }
+export function contentFor(req) {
+  if (!req._content) req._content = loadAll();
+  return req._content;
+}
 
 /* ---------- Normalising saved content ---------- */
 export function slugify(s) {

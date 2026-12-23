@@ -5,15 +5,23 @@
   "description": "Joseph Raimi portfolio with a built-in content admin.",
   "type": "module",
   "main": "server.js",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
-    "dev": "node --disable-warning=ExperimentalWarning --watch server.js"
+    "dev": "node --disable-warning=ExperimentalWarning --env-file-if-exists=../.env --watch server.js",
+    "db:migrate": "node --env-file-if-exists=../.env scripts/migrate.js",
+    "migrate:sqlite": "node --disable-warning=ExperimentalWarning --env-file-if-exists=../.env scripts/migrate-from-sqlite.js",
+    "build:vendor": "npx --yes esbuild@0.25 scripts/blob-client-entry.js --bundle --format=esm --platform=browser --minify --legal-comments=eof --outfile=admin/vendor/blob-client.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "marked": "^15.0.0",
-    "multer": "^2.0.0"
+    "multer": "^2.0.0",
+    "pg": "^8.23.1"
   }
 }
